@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestion des commandes</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Gestion des commandes</h1>
+      <p>Enregistrez et suivez les commandes clients.</p>
+    </header>
+
+    <!-- Tableau de bord (rempli par JavaScript) -->
+    <section id="dashboard" class="dashboard" aria-label="Tableau de bord"></section>
+
+    <div class="layout">
+      <!-- Formulaire de création -->
+      <div class="card form">
+        <h2>Nouvelle commande</h2>
+        <form id="order-form" novalidate>
+          <label for="client">Nom du client</label>
+          <input id="client" name="client" placeholder="Ex. Jean Dupont" />
+          <p class="error" data-for="client"></p>
+
+          <label for="product">Nom du produit</label>
+          <input id="product" name="product" placeholder="Ex. Ordinateur portable" />
+          <p class="error" data-for="product"></p>
+
+          <div class="form-row">
+            <div>
+              <label for="quantity">Quantité</label>
+              <input id="quantity" name="quantity" type="number" min="1" value="1" />
+              <p class="error" data-for="quantity"></p>
+            </div>
+            <div>
+              <label for="unitPrice">Prix unitaire</label>
+              <input id="unitPrice" name="unitPrice" type="number" min="0" value="0" />
+              <p class="error" data-for="unitPrice"></p>
+            </div>
+          </div>
+
+          <label for="status">Statut</label>
+          <select id="status" name="status">
+            <option value="En attente">En attente</option>
+            <option value="Confirmée">Confirmée</option>
+            <option value="Livrée">Livrée</option>
+            <option value="Annulée">Annulée</option>
+          </select>
+
+          <button type="submit" class="btn btn-primary">Ajouter la commande</button>
+        </form>
+      </div>
+
+      <!-- Recherche, filtres et liste -->
+      <main class="main">
+        <div class="toolbar">
+          <input
+            id="search"
+            class="search"
+            type="search"
+            placeholder="Rechercher par client, produit ou identifiant…"
+            aria-label="Rechercher une commande"
+          />
+          <div id="filters" class="filters" role="group" aria-label="Filtrer par statut">
+            <button class="chip chip-active" data-status="Toutes">Toutes</button>
+            <button class="chip" data-status="En attente">En attente</button>
+            <button class="chip" data-status="Confirmée">Confirmée</button>
+            <button class="chip" data-status="Livrée">Livrée</button>
+            <button class="chip" data-status="Annulée">Annulée</button>
+          </div>
+        </div>
+        <div id="orders"></div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
